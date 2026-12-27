@@ -16,11 +16,21 @@ function showPage() {
 }
 window.addEventListener("hashchange", showPage);
 if (app?.initData) {
-  const applyTheme = () => {
-    document.documentElement.dataset.theme = app.colorScheme;
-  };
-  app.onEvent("themeChanged", applyTheme);
-  applyTheme();
+  if (app.isVersionAtLeast("6.1")) {
+    app.setHeaderColor?.("#efeff3");
+    app.setBackgroundColor?.("#efeff3");
+  }
+  if (app.isVersionAtLeast("8.0")) {
+    const updateInsets = () => {
+      for (const side of ["top", "bottom"]) {
+        const px = (app.safeAreaInset?.[side] || 0) + (app.contentSafeAreaInset?.[side] || 0);
+        document.documentElement.style.setProperty("--inset-" + side, px + "px");
+      }
+    };
+    app.onEvent("safeAreaChanged", updateInsets);
+    app.onEvent("contentSafeAreaChanged", updateInsets);
+    updateInsets();
+  }
   if (app.isVersionAtLeast("6.1")) app.BackButton.onClick(() => { location.hash = "home"; });
   app.ready();
 }
