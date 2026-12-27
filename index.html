@@ -5,26 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>S-Bank</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
-  <script src="status.js" defer></script>
+  <script src="status.js?v=2" defer></script>
 </head>
 <body>
   <div class="shell">
     <header class="header">
-      <div class="brand"><span aria-hidden="true">S</span> S-Bank</div>
+      <a class="brand" href="#home"><span aria-hidden="true">S</span> S-Bank</a>
     </header>
     <main>
-      <section class="hero">
-        <div class="star-art" aria-hidden="true">✦</div>
-        <h1>Покупки временно недоступны</h1>
-        <p>Пока нельзя купить Stars и подарки или продать Stars. Новые платежи не принимаются.</p>
-      </section>
-      <section>
+      <section id="home">
+        <div class="hero">
+          <div class="star-art" aria-hidden="true">✦</div>
+          <h1>Telegram Stars</h1>
+          <p>Прием заказов и платежей временно приостановлен.</p>
+        </div>
+        <div class="tiles">
+          <a class="tile" href="#buy"><span class="tile-icon blue" aria-hidden="true">＋</span><span><strong>Купить Stars</strong><small>Пополнение баланса Telegram</small></span><i aria-hidden="true">›</i></a>
+          <a class="tile" href="#gift"><span class="tile-icon purple" aria-hidden="true">✿</span><span><strong>Подарки</strong><small>Отправка подарков в Telegram</small></span><i aria-hidden="true">›</i></a>
+          <a class="tile" href="#sell"><span class="tile-icon mint" aria-hidden="true">↗</span><span><strong>Продать Stars</strong><small>Выкуп через бот</small></span><i aria-hidden="true">›</i></a>
+        </div>
         <h2>Остатки со старых счетов</h2>
-        <p>Данные о прошлых балансах еще требуют сверки. Здесь пока нельзя посмотреть свой остаток.</p>
+        <p class="muted">Сверка продолжается. Данные о личных остатках пока недоступны.</p>
+      </section>
+      <section id="buy" hidden>
+        <h1 tabindex="-1">Купить Stars</h1>
+        <p>Пополнение для себя и других пользователей временно недоступно. Заказы и платежи не принимаются.</p>
+      </section>
+      <section id="gift" hidden>
+        <h1 tabindex="-1">Подарки</h1>
+        <p>Отправка подарков временно недоступна. Заказы и платежи не принимаются.</p>
+      </section>
+      <section id="sell" hidden>
+        <h1 tabindex="-1">Продать Stars</h1>
+        <p>Выкуп через бот временно недоступен. Заявки не принимаются.</p>
+      </section>
+      <section id="orders" hidden>
+        <h1 tabindex="-1">Заказы</h1>
+        <p>История заказов пока недоступна. Остатки со старых счетов на сверке.</p>
       </section>
     </main>
+    <nav class="tabs" aria-label="Основная навигация">
+      <a href="#home"><span aria-hidden="true">⌂</span>Главная</a>
+      <a href="#orders"><span aria-hidden="true">≡</span>Заказы</a>
+    </nav>
   </div>
 </body>
 </html>

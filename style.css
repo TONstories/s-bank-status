@@ -30,7 +30,7 @@ button, input, select, textarea { font: inherit; }
 .shell { max-width: 460px; min-height: 100dvh; margin: auto; display: flex; flex-direction: column; }
 .header {
   display: flex; justify-content: space-between; align-items: center; gap: .75rem;
-  padding: calc(.85rem + env(safe-area-inset-top)) 1rem .85rem;
+  padding: calc(.85rem + max(env(safe-area-inset-top), var(--inset-top, 0px))) 1rem .85rem;
 }
 .brand { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; font-weight: 650; font-size: 1.12rem; }
 .brand span { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; background: var(--blue); color: var(--button-text); border-radius: 50%; }
@@ -65,7 +65,7 @@ h1 { margin: 1.25rem 0 1rem; text-align: center; font-size: clamp(1.45rem, 6vw, 
 .purple { background: #7862d8; color: #fff; }
 .tabs {
   position: sticky; bottom: 0; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr);
-  padding: .25rem 1rem calc(.3rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border);
+  padding: .25rem 1rem calc(.3rem + max(env(safe-area-inset-bottom), var(--inset-bottom, 0px))); background: var(--surface); border-top: 1px solid var(--border);
 }
 .tabs a { display: grid; justify-items: center; align-content: center; min-height: 2.9rem; color: var(--muted); font-size: .73rem; }
 .tabs span { font-size: 1.25rem; line-height: 1.1; }
@@ -86,3 +86,17 @@ output { color: var(--current); font-weight: 750; }
 .order-list details { margin-top: .4rem; }
 .order-list summary { cursor: pointer; color: var(--muted); }
 .order-list p { margin: .3rem 0 0; }
+
+.hero {
+  background: linear-gradient(155deg, #147cec, #1456c3);
+  border-radius: 1.5rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+.hero p { color: #eef6ff; }
+.primary { background: #1466d5; color: white; }
+.primary:disabled { opacity: .65; cursor: wait; }
+[role=status]:empty { display: none; }
+[role=status] { margin: 0; }
+.order-list a, #all-orders { display: block; padding: .7rem 0; color: var(--current); }
+.order-list button { margin: .5rem 0; width: 100%; }
